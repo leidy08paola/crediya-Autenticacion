@@ -1,0 +1,140 @@
+AUTENTICACION
+├── applications
+│   └── app-service
+│       └── src
+│           ├── main
+│           │   └── java
+│           │       └── co
+│           │           └── com
+│           │               └── crediya
+│           │                   ├── config
+│           │                   │   ├── LocalStaffConfig.java
+│           │                   │   ├── ObjectMapperConfig.java
+│           │                   │   └── UseCasesConfig.java
+│           │                   └── MainApplication.java
+│           └── test
+│               └── java
+│                   └── co
+│                       └── com
+│                           └── crediya
+│                               ├── config
+│                               │   ├── ObjectMapperConfigTest.java
+│                               │   └── UseCasesConfigTest.java
+│                               └── AuthHttpIntegrationTest.java
+├── domain
+│   ├── model
+│   │   └── src
+│   │       └── main
+│   │           └── java
+│   │               └── co
+│   │                   └── com
+│   │                       └── crediya
+│   │                           └── model
+│   │                               └── user
+│   │                                   ├── exception
+│   │                                   │   ├── BusinessException.java
+│   │                                   │   └── ErrorCode.java
+│   │                                   ├── gateways
+│   │                                   │   ├── PasswordVerifier.java
+│   │                                   │   ├── TokenIssuer.java
+│   │                                   │   └── UserRepository.java
+│   │                                   ├── Role.java
+│   │                                   └── User.java
+│   └── usecase
+│       └── src
+│           ├── main
+│           │   └── java
+│           │       └── co
+│           │           └── com
+│           │               └── crediya
+│           │                   └── usecase
+│           │                       ├── finduser
+│           │                       │   └── FindUserUseCase.java
+│           │                       ├── login
+│           │                       │   └── LoginUseCase.java
+│           │                       └── registeruser
+│           │                           └── RegisterUserUseCase.java
+│           └── test
+│               └── java
+│                   └── co
+│                       └── com
+│                           └── crediya
+│                               └── usecase
+│                                   ├── login
+│                                   │   └── LoginUseCaseTest.java
+│                                   └── registeruser
+│                                       └── RegisterUserUseCaseTest.java
+└── infrastructure
+    ├── driven-adapters
+    │   └── jpa-repository
+    │       └── src
+    │           ├── main
+    │           │   └── java
+    │           │       └── co
+    │           │           └── com
+    │           │               └── crediya
+    │           │                   └── jpa
+    │           │                       ├── config
+    │           │                       │   ├── DBSecret.java
+    │           │                       │   └── JpaConfig.java
+    │           │                       ├── entity
+    │           │                       │   └── UserEntity.java
+    │           │                       ├── mapper
+    │           │                       │   └── UserEntityMapper.java
+    │           │                       ├── JPARepository.java
+    │           │                       └── JPARepositoryAdapter.java
+    │           └── test
+    │               └── java
+    │                   └── co
+    │                       └── com
+    │                           └── crediya
+    │                               └── jpa
+    │                                   ├── config
+    │                                   │   └── JpaConfigTest.java
+    │                                   └── JPARepositoryAdapterTest.java
+    └── entry-points
+        └── api-rest
+            └── src
+                ├── main
+                │   └── java
+                │       └── co
+                │           └── com
+                │               └── crediya
+                │                   ├── api
+                │                   │   ├── config
+                │                   │   │   ├── CorsConfig.java
+                │                   │   │   ├── SecurityHeadersFilter.java
+                │                   │   │   └── TraceIdFilter.java
+                │                   │   ├── dto
+                │                   │   │   ├── CreateUserRequest.java
+                │                   │   │   ├── LoginRequest.java
+                │                   │   │   ├── LoginResponse.java
+                │                   │   │   └── UserResponse.java
+                │                   │   ├── exception
+                │                   │   │   ├── ErrorResponse.java
+                │                   │   │   └── GlobalExceptionHandler.java
+                │                   │   ├── mapper
+                │                   │   │   └── UserDtoMapper.java
+                │                   │   ├── security
+                │                   │   │   └── PasswordVerifierAdapter.java
+                │                   │   ├── JwtAuthenticationFilter.java
+                │                   │   ├── LoginController.java
+                │                   │   ├── TokenService.java
+                │                   │   ├── UserController.java
+                │                   │   └── UserLookupController.java
+                │                   └── config
+                │                       └── SecurityConfig.java
+                └── test
+                    └── java
+                        └── co
+                            └── com
+                                └── crediya
+                                    └── api
+                                        ├── config
+                                        │   ├── CorsConfigTest.java
+                                        │   └── SecurityHeadersFilterTest.java
+                                        ├── exception
+                                        │   └── GlobalExceptionHandlerTest.java
+                                        ├── LoginControllerTest.java
+                                        ├── TokenServiceTest.java
+                                        └── UserControllerTest.java
