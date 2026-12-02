@@ -14,6 +14,7 @@ import java.time.LocalDate;
 
 @Schema(description = "Datos para registrar un usuario")
 public record CreateUserRequest(
+        @NotBlank(message = "El campo documento_identidad es obligatorio")
         @Size(max = 20, message = "El campo documento_identidad no puede superar 20 caracteres")
         @JsonProperty("documento_identidad") String documentoIdentidad,
 
@@ -43,7 +44,11 @@ public record CreateUserRequest(
         @NotNull(message = "El campo salario_base es obligatorio")
         @Digits(integer = 10, fraction = 2,
                 message = "El campo salario_base admite máximo 2 decimales")
-        @JsonProperty("salario_base") BigDecimal salarioBase
+        @JsonProperty("salario_base") BigDecimal salarioBase,
+
+        @NotBlank(message = "El campo password es obligatorio")
+        @Size(max = 72, message = "El campo password no puede superar 72 caracteres")
+        @JsonProperty("password") String password
 ) {
 
         public static final String EMAIL_REGEX =

@@ -19,6 +19,7 @@ public final class UserDtoMapper {
                 .telefono(request.telefono())
                 .correoElectronico(request.correoElectronico())
                 .salarioBase(request.salarioBase())
+                .password(request.password())
                 .build();
     }
 

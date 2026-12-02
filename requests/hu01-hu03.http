@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:8080
+@token = PEGAR_TOKEN_ADMIN_O_ASESOR
+
+### HU-03 Login (cuenta local aprovisionada mediante variables de entorno)
+POST {{baseUrl}}/api/v1/login
+Content-Type: application/json
+
+{"correo_electronico":"admin@crediya.local","clave":"REEMPLAZAR_POR_LA_CONFIGURADA"}
+
+### HU-01 Registro (el resultado siempre tiene rol CLIENTE)
+POST {{baseUrl}}/api/v1/usuarios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"documento_identidad":"1001234567","nombres":"Ana","apellidos":"López","fecha_nacimiento":"1995-05-20","direccion":"Calle 10","telefono":"3001234567","correo_electronico":"ana@crediya.local","salario_base":3500000,"password":"REEMPLAZAR_POR_UNA_CLAVE"}

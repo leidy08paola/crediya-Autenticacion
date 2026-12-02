@@ -75,6 +75,9 @@ public class GlobalExceptionHandler {
     private HttpStatus resolveBusinessStatus(ErrorCode errorCode) {
         return switch (errorCode) {
             case EMAIL_ALREADY_REGISTERED, USER_ALREADY_EXISTS -> HttpStatus.CONFLICT;
+            case INVALID_TOKEN, PASSWORD_INVALID -> HttpStatus.UNAUTHORIZED;
+            case USER_NOT_FOUND -> HttpStatus.NOT_FOUND;
+            case ROLE_NOT_AUTHORIZED -> HttpStatus.FORBIDDEN;
             default -> HttpStatus.BAD_REQUEST;
         };
     }
